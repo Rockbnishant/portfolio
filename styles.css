@@ -116,3 +116,84 @@ footer {border-top:1px solid var(--line);padding:24px 0}
 }
 .arrow {width:1em;height:1em;vertical-align:middle}
 .contact-link {gap:8px}
+
+/* Quantum theme */
+:root {
+  --bg:#f6f8ff; --ink:#10152e; --muted:#495477; --line:#cfd7ed;
+  --accent:#3845c9; --panel:#fff; --wash:#edf0ff; --violet:#8d38c0;
+}
+.dark {
+  --bg:#070a17; --ink:#f5f7ff; --muted:#abb6d2; --line:#252d48;
+  --accent:#62ebff; --panel:#0e1429; --wash:#16203b; --violet:#c99aff;
+}
+body {font-family:Inter,Arial,sans-serif}
+header {background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(22px)}
+.brand {font:800 27px Arial;letter-spacing:-2px}
+.hero {position:relative;isolation:isolate;padding:clamp(52px,5vw,85px) 0}
+main {overflow:clip}
+.hero:before,.hero:after {
+  content:"";position:absolute;inset:-5% -45%;pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse 24% 55% at 71% 50%,#7623ff25,transparent),
+    radial-gradient(ellipse 19% 53% at 57% 42%,#008aff25,transparent);
+}
+.hero:after {
+  background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px),linear-gradient(var(--line) 1px,transparent 1px);
+  background-size:52px 52px;mask-image:radial-gradient(ellipse 28% 66% at 64% 50%,#0007,transparent);
+}
+h1 {font-weight:750}
+h1 i {
+  font:inherit;letter-spacing:inherit;background:linear-gradient(110deg,var(--accent) 10%,#7788ff 59%,var(--violet));
+  background-clip:text;color:transparent;
+}
+h1 span {color:var(--violet)}
+.status:before {background:#4edca9;box-shadow:0 0 14px #3affe7}
+.status {color:var(--muted)}
+.contact-link,.primary {background:var(--accent);color:var(--bg)}
+.dark .primary {background:linear-gradient(115deg,#69f6ff,#8baeff);box-shadow:0 5px 30px #388bff2b}
+button.btn {width:auto;background-color:var(--panel)}
+button.primary {background-color:var(--accent)}
+.lab-open span {font:24px Arial;color:var(--violet)}
+.lab-open:hover span {color:inherit}
+figure {background:none}
+figure canvas {touch-action:pan-y}
+figcaption,.modes,.prob,#gates {display:flex;align-items:center;justify-content:center;gap:10px}
+.modes,#play {border-radius:40px;background:var(--panel);border:1px solid var(--line)}
+.modes {padding:4px;gap:2px}
+.modes button {width:auto;height:34px;padding:0 18px;font:600 13px Arial;border:none;border-radius:28px;color:var(--muted)}
+.modes button[aria-pressed=true],.modes button:hover,#gates button:hover {color:var(--accent);background:var(--wash)}
+#play {height:44px;width:44px;font-size:15px}
+.project-card:hover,.skills-grid article:hover,.achievement-grid article:hover {
+  border-color:var(--accent);box-shadow:0 10px 38px #5a5aff15;
+}
+.project-card,.research-feature {background:linear-gradient(145deg,var(--wash),var(--panel) 48%)}
+dialog {
+  position:relative;color:var(--ink);background:var(--panel);border:1px solid var(--line);
+  border-radius:22px;width:min(440px,94%);max-height:92dvh;padding:26px;
+  box-shadow:0 0 90px #5347ff30;
+}
+dialog::backdrop {background:#030618b8;backdrop-filter:blur(9px)}
+body:has(dialog[open]) {overflow:hidden}
+#close {position:absolute;right:14px;top:14px}
+dialog .eyebrow {margin-bottom:8px}
+dialog h2 {font-size:34px;margin-bottom:12px}
+dialog p,output {font-size:14px;line-height:1.5;color:var(--muted)}
+#sphere {width:min(100%,36vh);aspect-ratio:15/11;margin:auto}
+.prob {justify-content:space-between;font:600 15px monospace;color:var(--accent)}
+#one {color:var(--violet)}
+.bar {background:var(--violet);border-radius:5px;overflow:hidden;margin:10px 0 18px}
+.bar div {height:6px;background:var(--accent)}
+#gates button {font:600 17px monospace;flex:1;border-radius:8px}
+dialog .actions {margin:12px 0}
+dialog .btn {flex:1;height:42px}
+output {display:block;min-height:63px}
+@media(max-width:740px) {
+  .hero {padding:38px 0;gap:0}
+  .hero:before,.hero:after {inset:40% -40% 0 -90%}
+  .modes button {padding:0 12px}
+  dialog {padding:20px}
+}
+@media(forced-colors:active) {h1 i {color:CanvasText}}
+.lab-open svg {width:23px;display:block;stroke-width:1.4}
+#play svg {width:15px}
+button.btn:hover {border-color:var(--accent);color:var(--ink)}
+.dark button.primary:hover {color:var(--bg)}

@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Nishant Sharma — Junior Research Fellow at IIT Ropar studying applications of quantum computing in smart grids." />
-  <meta name="theme-color" content="#f8faf6">
+  <meta name="theme-color" content="#070a17">
   <title>Nishant Sharma | Research &amp; Software Engineering</title>
   <link rel="stylesheet" href="styles.css">
   <script defer src="script.js"></script>
 </head>
-<body id="top">
+<body id="top" class="dark">
 <header>
   
 <div class="shell nav">
@@ -38,13 +38,21 @@
     
 <div class="actions">
       <a class="btn primary" href="#projects">View projects <span>↓</span></a>
-      <a class="btn" href="#research">My research <span><svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
+      <button class="btn lab-open" id="launch"><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><ellipse cx="12" cy="12" rx="11" ry="4.2" transform="rotate(0 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.2" transform="rotate(120 12 12)"/></svg></span> Qubit lab</button>
     </div>
   </div>
-  <figure aria-label="Illustration of two overlapping waves">
+  <figure aria-label="Interactive generative artwork">
     <canvas aria-hidden="true"></canvas>
-    <figcaption>Fig. 01 &nbsp; / &nbsp; Wave interference</figcaption>
+    <figcaption>
+      <div class="modes" role="group" aria-label="Particle shape">
+        <button aria-pressed="true">Knot</button>
+        <button aria-pressed="false">Orbit</button>
+        <button aria-pressed="false">Wave</button>
+      </div>
+      <button id="play" aria-label="Pause animation">Ⅱ</button>
+    </figcaption>
   </figure>
+
 
 </section>
 
@@ -228,5 +236,20 @@
 </section>
 </main>
 <footer class="shell"><span>© 2026 Nishant Sharma</span><a href="#top">Back to top ↑</a></footer>
+<dialog aria-labelledby="lab-title" id="lab">
+  <button id="close" aria-label="Close lab">×</button>
+  <div class="eyebrow">Interactive simulator</div>
+  <h2 id="lab-title">Qubit lab</h2>
+  <p>Try H to create a superposition, then measure to sample a 0 or 1. Reset to start again.</p>
+  <canvas width="600" height="440" id="sphere" aria-label="Bloch sphere showing the qubit state"></canvas>
+  <div class="prob"><span id="zero"></span><span id="one"></span></div>
+  <div class="bar"><div></div></div>
+  <div id="gates">
+    <button data-gate="H">H</button><button data-gate="X">X</button>
+    <button data-gate="Z">Z</button><button data-gate="S">S</button>
+  </div>
+  <div class="actions"><button class="btn primary" id="measure">Measure</button><button class="btn" id="reset">Reset</button></div>
+  <output aria-live="polite"></output>
+</dialog>
 </body>
 </html>
